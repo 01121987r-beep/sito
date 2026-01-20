@@ -1,0 +1,326 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.2">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!doctype html&gt;</p>
+<p class="p1">&lt;html lang="it"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="utf-8" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width,initial-scale=1" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;Bot Telegram su misura | Automazione per aziende&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="description" content="Sviluppo bot Telegram su misura per aziende: assistenza clienti, raccolta lead, prenotazioni e automazioni. Demo gratuita e preventivo rapido." /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>:root{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--bg:#0b0f17; --card:#101827; --text:#e8eefc; --muted:#a7b4d1;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--accent:#4f8cff; --accent2:#6ee7ff; --border:rgba(255,255,255,.08);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>*{box-sizing:border-box}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial;background:radial-gradient(1000px 700px at 20% 0%, rgba(79,140,255,.25), transparent 60%),</p>
+<p class="p1"><span class="Apple-converted-space">      </span>radial-gradient(900px 600px at 80% 10%, rgba(110,231,255,.18), transparent 55%), var(--bg); color:var(--text);}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>a{color:inherit;text-decoration:none}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.container{max-width:1100px;margin:0 auto;padding:24px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 10px 30px rgba(79,140,255,.25)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.menu{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:14px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.menu a:hover{color:var(--text)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.btn{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--border);padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.03);backdrop-filter: blur(8px);}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.btn.primary{border-color:transparent;background:linear-gradient(135deg,var(--accent),#2f6cff);box-shadow:0 16px 40px rgba(79,140,255,.28)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.btn:hover{transform:translateY(-1px)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:stretch;margin-top:10px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>@media (max-width: 900px){.hero{grid-template-columns:1fr}}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.h-card{border:1px solid var(--border);border-radius:22px;background:rgba(16,24,39,.72);padding:26px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.badge{display:inline-flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--border);border-radius:999px;color:var(--muted);font-size:13px;background:rgba(255,255,255,.02)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.title{font-size:44px;line-height:1.05;margin:14px 0 12px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>@media (max-width: 520px){.title{font-size:34px}}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.subtitle{color:var(--muted);font-size:16px;line-height:1.55;margin:0 0 18px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>@media (max-width: 520px){.kpis{grid-template-columns:1fr}}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.kpi{border:1px solid var(--border);border-radius:18px;padding:14px;background:rgba(255,255,255,.02)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.kpi b{display:block;font-size:18px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.kpi span{color:var(--muted);font-size:13px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.mock{height:100%;display:flex;flex-direction:column;gap:14px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.chat{border:1px solid var(--border);border-radius:22px;background:rgba(255,255,255,.02);padding:16px;min-height:320px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.msg{display:flex;margin:10px 0}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.msg .bubble{max-width:86%;padding:10px 12px;border-radius:16px;font-size:14px;line-height:1.35;border:1px solid var(--border)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.left .bubble{background:rgba(255,255,255,.03);color:var(--text)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.right{justify-content:flex-end}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.right .bubble{background:rgba(79,140,255,.18);border-color:rgba(79,140,255,.35)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.mini{color:var(--muted);font-size:12px;margin-top:6px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>section{margin-top:22px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>@media (max-width: 900px){.grid{grid-template-columns:1fr}}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card{border:1px solid var(--border);border-radius:22px;background:rgba(16,24,39,.65);padding:18px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card h3{margin:4px 0 8px;font-size:16px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card p{margin:0;color:var(--muted);line-height:1.55;font-size:14px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.pill{display:inline-block;font-size:12px;color:var(--muted);border:1px solid var(--border);padding:6px 10px;border-radius:999px;margin:0 6px 8px 0;background:rgba(255,255,255,.02)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>@media (max-width: 900px){.split{grid-template-columns:1fr}}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.price{font-size:30px;margin:6px 0}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.note{color:var(--muted);font-size:13px;line-height:1.5}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.faq details{border:1px solid var(--border);border-radius:18px;padding:14px;background:rgba(255,255,255,.02)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.faq details+details{margin-top:10px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.faq summary{cursor:pointer;font-weight:600}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>footer{margin:28px 0 18px;color:var(--muted);font-size:13px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.form{display:grid;gap:10px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>input, textarea{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width:100%;border:1px solid var(--border);border-radius:14px;padding:12px 12px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background:rgba(255,255,255,.02);color:var(--text);outline:none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>textarea{min-height:110px;resize:vertical}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.small{font-size:12px;color:var(--muted)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;header class="nav"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="brand"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="logo" aria-hidden="true"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;bot telegram &lt;span style="color:var(--muted);font-weight:600"&gt;| sviluppo su misura&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;nav class="menu" aria-label="Menu"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;a href="#cosa-fa"&gt;Cosa fa&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;a href="#casi"&gt;Casi d’uso&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;a href="#processo"&gt;Come lavoriamo&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;a href="#prezzi"&gt;Prezzi&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;a href="#contatti"&gt;Contatti&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/nav&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;a class="btn primary" href="#contatti"&gt;Richiedi demo&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;main class="hero"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="h-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="badge"&gt;⚡ Automazione veloce • 🧩 Bot su misura • 📩 Lead in ordine&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h1 class="title"&gt;Trasforma Telegram nel tuo assistente: risponde, raccoglie richieste e ti porta clienti.&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="subtitle"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>Sviluppo bot Telegram per aziende e professionisti: &lt;b&gt;assistenza clienti&lt;/b&gt;, &lt;b&gt;prenotazioni&lt;/b&gt;, &lt;b&gt;preventivi&lt;/b&gt;,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;b&gt;cataloghi&lt;/b&gt; e &lt;b&gt;raccolta lead&lt;/b&gt;. Il bot parla con le persone al posto tuo, 24/7, e ti invia i contatti già “pronti”.</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="cta"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;a class="btn primary" href="#contatti"&gt;💬 Voglio una demo&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;a class="btn" href="#casi"&gt;👀 Vedi esempi&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;a class="btn" href="https://t.me/your_username" target="_blank" rel="noopener"&gt;📲 Scrivimi su Telegram&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="kpis"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="kpi"&gt;&lt;b&gt;+ velocità&lt;/b&gt;&lt;span&gt;Risposte immediate ai clienti&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="kpi"&gt;&lt;b&gt;- caos&lt;/b&gt;&lt;span&gt;Richieste raccolte e ordinate&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="kpi"&gt;&lt;b&gt;+ conversioni&lt;/b&gt;&lt;span&gt;Domande giuste, al momento giusto&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;aside class="h-card mock"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="chat" aria-label="Anteprima chat bot Telegram"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="mini"&gt;Esempio: bot per agenzia/servizi&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="msg left"&gt;&lt;div class="bubble"&gt;Ciao! 👋 Vuoi informazioni o un preventivo?&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="msg right"&gt;&lt;div class="bubble"&gt;Preventivo&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="msg left"&gt;&lt;div class="bubble"&gt;Perfetto. In che città ti serve il servizio?&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="msg right"&gt;&lt;div class="bubble"&gt;Roma&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="msg left"&gt;&lt;div class="bubble"&gt;Che data preferisci? (anche indicativa)&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="msg right"&gt;&lt;div class="bubble"&gt;Da febbraio&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="msg left"&gt;&lt;div class="bubble"&gt;Ultima cosa: budget indicativo?&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="msg right"&gt;&lt;div class="bubble"&gt;Sotto i 1.000€&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="msg left"&gt;&lt;div class="bubble"&gt;Grazie! ✅ Ti contattiamo a breve. Intanto vuoi lasciare email o telefono?&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h3&gt;🎯 Cosa ricevi tu&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p&gt;Una scheda contatto completa (esigenze, budget, tempistiche) + notifica istantanea su Telegram o email.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/aside&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/main&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="cosa-fa" class="split"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3&gt;Il bot non “chiacchiera”: fa domande utili&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>Progetto bot che guidano l’utente con un flusso semplice: capiscono cosa serve, propongono opzioni,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>raccolgono dati e inviano tutto al titolare. Niente richieste a metà, niente vocali infinite, niente “mi scrivi quando puoi?”.</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3&gt;Integrazioni possibili&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>Collegamento a Google Sheet/CRM, email, calendari, pagamenti, cataloghi prodotti, FAQ, promozioni e campagne su canali Telegram.</p>
+<p class="p1"><span class="Apple-converted-space">          </span>In pratica: Telegram diventa una mini-piattaforma.</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="casi"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="h-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2 style="margin:0 0 10px"&gt;Casi d’uso che funzionano (davvero)&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span class="pill"&gt;Agenzie viaggi&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span class="pill"&gt;Ristoranti &amp; prenotazioni&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span class="pill"&gt;Palestre &amp; abbonamenti&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span class="pill"&gt;E-commerce &amp; cataloghi&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span class="pill"&gt;Studi professionali&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span class="pill"&gt;Assistenza clienti&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="grid"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h3&gt;✈️ Agenzia / servizi&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p&gt;Raccoglie preferenze (dove, quando, budget) e invia lead “puliti” al team, pronti da richiamare.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h3&gt;📅 Prenotazioni&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p&gt;Orari, numero persone, note: tutto organizzato. Il bot evita buchi e doppie prenotazioni.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h3&gt;🛒 Catalogo + ordini&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p&gt;Mostra prodotti, varianti, prezzi e disponibilità. Se vuoi, passa a pagamento o richiesta ordine.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="processo"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="h-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2 style="margin:0 0 10px"&gt;Come lavoriamo (senza complicarti la vita)&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="grid"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h3&gt;1) Mini call di 20 minuti&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p&gt;Capisco obiettivo e domande frequenti dei tuoi clienti. Quello che oggi ti ruba tempo, domani lo fa il bot.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h3&gt;2) Prototipo rapido&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p&gt;Ti mostro una demo con flusso e testi. Zero teoria: lo provi e lo “senti” subito.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h3&gt;3) Messa online + miglioramenti&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p&gt;Pubblicazione, tracking, ottimizzazioni. Se serve, integrazione con fogli, CRM o notifiche automatiche.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="prezzi"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="h-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2 style="margin:0 0 10px"&gt;Prezzi trasparenti (poi si personalizza)&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="grid"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h3&gt;Starter&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="price"&gt;da 290€&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p&gt;Bot semplice: FAQ + raccolta contatti + notifiche.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="note"&gt;Ideale per iniziare e testare il canale.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h3&gt;Business&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="price"&gt;da 690€&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p&gt;Flussi guidati, segmentazione utenti, moduli, report base.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="note"&gt;Ottimo per lead e prenotazioni.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h3&gt;Custom&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="price"&gt;su preventivo&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p&gt;Integrazioni CRM, pagamenti, cataloghi, più lingue, dashboard.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="note"&gt;Per processi complessi e volumi più alti.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="small" style="margin:12px 0 0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>*I prezzi sono indicativi: dipendono da flussi, integrazioni e logiche del bot.</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section class="faq h-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h2 style="margin:0 0 10px"&gt;FAQ&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;details&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;summary&gt;Serve un sito web già pronto?&lt;/summary&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="note"&gt;No. Il bot può funzionare anche da solo, e può diventare la tua landing “conversazionale” su Telegram.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/details&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;details&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;summary&gt;Quanto tempo ci vuole per partire?&lt;/summary&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="note"&gt;Per una prima demo: pochi giorni. Per un bot completo: dipende dal flusso e dalle integrazioni.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/details&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;details&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;summary&gt;Il bot può passarmi i contatti in automatico?&lt;/summary&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="note"&gt;Sì: può inviarti una scheda su Telegram, email o in un foglio Google/CRM, con tutti i dati raccolti.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/details&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="contatti" class="split"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="h-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2 style="margin:0 0 10px"&gt;Richiedi una demo&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="subtitle" style="margin:0 0 14px"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>Dimmi che attività hai e che tipo di clienti vuoi gestire meglio. Ti rispondo con una proposta chiara e un esempio pratico.</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;form class="form" onsubmit="return sendLead(event)"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;input id="name" placeholder="Nome" required /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;input id="business" placeholder="Attività (es. agenzia viaggi, ristorante...)" required /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;textarea id="need" placeholder="Cosa vuoi automatizzare? (es. preventivi, prenotazioni, FAQ, ordini...)" required&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button class="btn primary" type="submit"&gt;Invia richiesta&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="small" id="formMsg"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/form&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="small" style="margin-top:10px"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>Oppure scrivimi direttamente su Telegram: &lt;a class="btn" href="https://t.me/your_username" target="_blank" rel="noopener"&gt;t.me/your_username&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="h-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2 style="margin:0 0 10px"&gt;Contatti&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="note"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;b&gt;Telegram:&lt;/b&gt; &lt;a href="https://t.me/your_username" target="_blank" rel="noopener"&gt;@your_username&lt;/a&gt;&lt;br/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;b&gt;Email:&lt;/b&gt; nome@tuodominio.it&lt;br/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;b&gt;Città:&lt;/b&gt; Roma</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card" style="margin-top:12px"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h3&gt;✅ Piccola promessa&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p&gt;Se non serve davvero al tuo business, te lo dico. Se serve, ti mostro un bot che funziona, non una presentazione.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;footer&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>© &lt;span id="y"&gt;&lt;/span&gt; Sviluppo bot Telegram — Automazione su misura. P.IVA (se presente) • Privacy (sezione da aggiungere)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/footer&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById("y").textContent = new Date().getFullYear();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function sendLead(e){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>e.preventDefault();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const name = document.getElementById("name").value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const business = document.getElementById("business").value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const need = document.getElementById("need").value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const msg = document.getElementById("formMsg");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Qui puoi:</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 1) integrare un webhook (es. Make/Zapier),</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 2) inviare a un tuo endpoint,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 3) oppure aprire Telegram con un messaggio precompilato (come sotto).</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const text = encodeURIComponent(</p>
+<p class="p1"><span class="Apple-converted-space">        </span>`Ciao! Sono ${name}. Ho un'attività: ${business}. Vorrei automatizzare: ${need}`</p>
+<p class="p1"><span class="Apple-converted-space">      </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>msg.textContent = "Apro Telegram con il messaggio pronto…";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>window.open(`https://t.me/your_username?text=${text}`, "_blank", "noopener");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return false;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
